@@ -1,0 +1,33 @@
+# main 푸시 시 Cargo.toml version 의 태그가 아직 없으면 scripts/release.sh 로 배포한다.
+# release.sh 가 GITHUB_TOKEN 으로 푸시한 커밋은 워크플로를 다시 트리거하지 않는다.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: check
+        run: |
+          ver=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          if git rev-parse -q --verify "refs/tags/v$ver" >/dev/null; then
+            echo "v$ver 은 이미 배포됨, 건너뜀"
+          else
+            echo "release=1" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/release.sh

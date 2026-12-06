@@ -15,7 +15,7 @@
 brew install dmnkx/loadtest/loadtest
 ~~~
 
-배포: `Cargo.toml`의 `version`을 올려 커밋한 뒤 `scripts/release.sh` 실행 (태그 푸시 + Formula 갱신).
+배포: `Cargo.toml`의 `version`을 올려 main에 푸시하면 GitHub Actions가 `scripts/release.sh`로 태그 푸시 + Formula 갱신까지 한다 (version이 그대로면 건너뜀).
 
 ## 빌드
 
