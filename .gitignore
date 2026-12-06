@@ -1,0 +1,6 @@
+/target
+# 실행 로그 (대상 URL, 응답 내용이 들어 있음)
+/logs
+# 실제 대상 URL이 들어 있을 수 있는 시나리오 파일 (예시 example.json 만 올린다)
+/*.json
+!/example.json

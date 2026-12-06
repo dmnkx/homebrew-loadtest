@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:8765/",
+  "count": 50,
+  "method": "GET",
+  "headers": {
+    "X-Test": "1"
+  },
+  "expect": 200,
+  "contains": "Directory listing",
+  "timeout": 10,
+  "show_body": false
+}
