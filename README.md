@@ -9,6 +9,14 @@
 - 요청별 상세 로그(jsonl)와 표 로그(tsv)
 - 인자 없이 실행하면 설정 화면(TUI)
 
+## 설치 (Homebrew)
+
+~~~
+brew install dmnkx/loadtest/loadtest
+~~~
+
+배포: `Cargo.toml`의 `version`을 올려 커밋한 뒤 `scripts/release.sh` 실행 (태그 푸시 + Formula 갱신).
+
 ## 빌드
 
 ~~~
